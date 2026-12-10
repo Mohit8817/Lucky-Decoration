@@ -6,6 +6,5 @@ export default function robots() {
       userAgent: '*',
       allow: '/',
     },
-   
   };
 }
