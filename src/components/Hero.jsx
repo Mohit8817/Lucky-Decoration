@@ -1,4 +1,7 @@
+'use client';
+
 import React, { useEffect, useState } from 'react';
+import Image from 'next/image';
 import {
   Phone,
   MessageCircle,
@@ -130,10 +133,13 @@ export default function Hero() {
         <div className="lg:col-span-6">
           <div className="gold-border-glow relative overflow-hidden rounded-3xl bg-[#1D0A10] p-2.5">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl">
-              <img
+              <Image
                 src={current.image}
-                alt={current.title}
-                className="h-full w-full object-cover transition-all duration-700"
+                alt={`${current.title} — Lucky Decoration Bangarmau, Unnao`}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover transition-all duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#120609] via-[#120609]/20 to-transparent" />
 
@@ -198,11 +204,15 @@ export default function Hero() {
                       : 'border-white/10 opacity-60 hover:opacity-100'
                   }`}
                 >
-                  <img
-                    src={slide.image}
-                    alt={slide.title}
-                    className="h-12 w-full object-cover sm:h-14"
-                  />
+                  <div className="relative h-12 w-full sm:h-14">
+                    <Image
+                      src={slide.image}
+                      alt={slide.title}
+                      fill
+                      sizes="150px"
+                      className="object-cover"
+                    />
+                  </div>
                 </button>
               ))}
             </div>

@@ -1,4 +1,7 @@
+'use client';
+
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { Camera, X, MessageCircle, Phone, ZoomIn } from 'lucide-react';
 import { BRAND_INFO, GALLERY_ITEMS, buildWhatsAppUrl } from '../data/servicesData';
 
@@ -58,12 +61,13 @@ export default function GallerySection() {
               onClick={() => setSelectedItem(item)}
               className="gold-border-glow group relative overflow-hidden rounded-2xl bg-[#1A080E] text-left transition hover:border-[#D4AF37]/70"
             >
-              <div className="aspect-[4/3] w-full overflow-hidden">
-                <img
+              <div className="relative aspect-[4/3] w-full overflow-hidden">
+                <Image
                   src={item.image}
-                  alt={item.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  alt={`${item.title} — ${item.caption}`}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-cover transition duration-500 group-hover:scale-105"
                 />
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#120609]/95 via-[#120609]/25 to-transparent opacity-90 transition group-hover:opacity-100" />
@@ -101,11 +105,13 @@ export default function GallerySection() {
               <X className="h-5 w-5" />
             </button>
 
-            <div className="max-h-[68vh] overflow-hidden bg-black">
-              <img
+            <div className="relative h-[62vh] w-full overflow-hidden bg-black">
+              <Image
                 src={selectedItem.image}
-                alt={selectedItem.title}
-                className="mx-auto max-h-[68vh] w-full object-contain"
+                alt={`${selectedItem.title} — ${selectedItem.caption}`}
+                fill
+                sizes="90vw"
+                className="object-contain"
               />
             </div>
 

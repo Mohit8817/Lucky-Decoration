@@ -1,17 +1,25 @@
 import React from 'react';
+import Image from 'next/image';
 import { MessageCircle, Phone, Check, Sparkles } from 'lucide-react';
 import { BRAND_INFO, SERVICES, buildWhatsAppUrl } from '../data/servicesData';
 
 export default function ServicesSection() {
   return (
-    <section id="services" className="border-t border-[#D4AF37]/15 py-16 sm:py-20">
+    <section
+      id="services"
+      aria-labelledby="services-heading"
+      className="border-t border-[#D4AF37]/15 py-16 sm:py-20"
+    >
       <div className="w-full px-4 sm:px-8 lg:px-12">
         <div className="mx-auto max-w-2xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/30 bg-[#250912] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#F6E29B]">
             <Sparkles className="h-3.5 w-3.5 text-[#D4AF37]" />
             Our Signature Services
           </div>
-          <h2 className="mt-4 font-display text-3xl font-bold text-[#FFF7E6] sm:text-5xl">
+          <h2
+            id="services-heading"
+            className="mt-4 font-display text-3xl font-bold text-[#FFF7E6] sm:text-5xl"
+          >
             Every Function Styled to <span className="gold-gradient-text">Perfection</span>
           </h2>
           <p className="mt-3 text-sm text-[#EADBC4]/80 sm:text-base">
@@ -26,11 +34,12 @@ export default function ServicesSection() {
               className="gold-border-glow group flex flex-col overflow-hidden rounded-3xl bg-[#1A080E] transition duration-300 hover:-translate-y-1 hover:border-[#D4AF37]/60"
             >
               <div className="relative aspect-[16/11] overflow-hidden">
-                <img
+                <Image
                   src={service.image}
-                  alt={service.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  alt={`${service.title} (${service.hindiTitle}) by Lucky Decoration Bangarmau, Unnao`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover transition duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1A080E] via-transparent to-black/20" />
                 <span className="absolute left-3.5 top-3.5 rounded-full border border-[#D4AF37]/40 bg-[#120609]/85 px-3 py-1 text-[11px] font-semibold text-[#F6E29B] backdrop-blur-sm">

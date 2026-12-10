@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState } from 'react';
 import { MessageCircle, Phone, Calendar, MapPin, User, CheckCircle2, Sparkles } from 'lucide-react';
 import { BRAND_INFO, buildWhatsAppUrl } from '../data/servicesData';

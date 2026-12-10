@@ -4,12 +4,12 @@
 
 @layer base {
   html {
-    font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+    font-family: var(--font-sans), var(--font-devanagari), system-ui, sans-serif;
     scroll-behavior: smooth;
   }
 
   h1, h2, .font-display {
-    font-family: "Cormorant Garamond", Georgia, serif;
+    font-family: var(--font-display), Georgia, serif;
   }
 }
 
