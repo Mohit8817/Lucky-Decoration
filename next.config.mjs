@@ -1,12 +1,11 @@
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: 'export',
+
   images: {
     unoptimized: true,
-      output: 'export',
   },
-  output: 'export',
 };
 
 export default nextConfig;
-
-
